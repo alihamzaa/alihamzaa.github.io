@@ -19,7 +19,7 @@
 .ulink:hover{text-decoration:underline}
 .gallery{columns:3 320px;column-gap:18px;padding-bottom:40px}
 .shot{break-inside:avoid;margin-bottom:18px;cursor:zoom-in;position:relative;border-radius:6px;overflow:hidden;background:var(--paper2)}
-.shot img{width:100%;height:auto;transition:transform .6s,filter .3s}
+.shot img{width:100%;height:auto;display:block;transition:transform .6s,filter .3s}
 .shot:hover img{transform:scale(1.025)}
 .shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:14px;opacity:0;transition:.3s;display:flex;justify-content:space-between;gap:10px}
 .shot:hover figcaption{opacity:1}
@@ -62,22 +62,29 @@ if (typeof UNSPLASH_PROFILE !== "undefined") document.getElementById("unsplash")
 $("copy").textContent = `© ${new Date().getFullYear()} Ali Hamza · All photos are my own`;
 const caption = p => [p.title, [p.place, p.year].filter(Boolean).join(", ")].filter(Boolean).join(" — ");
 
-if (!PHOTOS.length) {
-  $("count").textContent = "";
-  $("gallery").innerHTML = `<div class="empty"><b>Photos coming soon</b>Add images to <code>assets/photos/</code> and list them in <code>assets/photos.js</code>.</div>
-    <div class="ghost">${[320,220,280,360,240,300,260,340,210].map(h => `<div style="height:${h}px"></div>`).join("")}</div>`;
-} else {
-  $("count").textContent = `${PHOTOS.length} photographs`;
-  $("gallery").innerHTML = `<div class="gallery">${PHOTOS.map((p, i) => `
+function render(list){
+  if (!list.length) {
+    $("count").textContent = "";
+    $("gallery").innerHTML = `<div class="empty"><b>Photos coming soon</b>New uploads to Unsplash appear here automatically.</div>`;
+    return;
+  }
+  $("count").textContent = `${list.length} photographs`;
+  $("gallery").innerHTML = `<div class="gallery">${list.map((p, i) => `
     <figure class="shot" data-i="${i}">
-      <img src="${esc(srcOf(p))}" alt="${esc(p.title || "Photograph")}" loading="lazy">
+      <img src="${esc(srcOf(p))}" alt="${esc(p.title || "Photograph")}" loading="lazy"${p.w && p.h ? ` width="${p.w}" height="${p.h}"` : ""}>
       ${p.title || p.place ? `<figcaption><b>${esc(p.title)}</b><span>${esc([p.place, p.year].filter(Boolean).join(", "))}</span></figcaption>` : ""}
     </figure>`).join("")}</div>`;
   $("gallery").onclick = e => {
     const f = e.target.closest(".shot"); if (!f) return;
-    openLightbox(PHOTOS.map(p => ({src: fullOf(p), caption: caption(p)})), "", +f.dataset.i);
+    openLightbox(list.map(p => ({src: fullOf(p), caption: caption(p)})), "", +f.dataset.i);
   };
 }
+/* Photos come from assets/photos.json, which a GitHub Action refreshes from Unsplash every 6 hours.
+   If that file can't be read, fall back to the list in assets/photos.js. */
+fetch("assets/photos.json", {cache: "no-cache"})
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => render(Array.isArray(d.photos) ? d.photos : PHOTOS))
+  .catch(() => render(PHOTOS));
 </script>
 </body>
 </html>
