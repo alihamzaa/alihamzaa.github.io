@@ -2,7 +2,9 @@
 
 Runs in GitHub Actions (see .github/workflows/unsplash-sync.yml).
 Needs the repo secret UNSPLASH_ACCESS_KEY (an Unsplash developer Access Key).
-Optional per-photo tweaks live in assets/photo-overrides.json.
+Captions are the photo's Unsplash description, word for word; the place is its
+Unsplash location. Edit those on Unsplash and the site follows.
+To leave a photo off the site, list its id in assets/photo-overrides.json.
 """
 import json, os, sys, urllib.request, urllib.parse, datetime
 
@@ -35,10 +37,6 @@ try:
 except FileNotFoundError:
     over = {}
 
-def clean(t):
-    t = (t or "").strip()
-    return t[:1].upper() + t[1:] if t else ""
-
 photos = []
 for p in raw:
     o = over.get(p["id"], {})
@@ -49,8 +47,8 @@ for p in raw:
     photos.append({
         "id": p["id"],
         "img": img,
-        "title": o.get("title", clean(p.get("description") or p.get("alt_description"))),
-        "place": o.get("place", loc),
+        "title": (p.get("description") or "").strip(),
+        "place": loc.strip(),
         "link": p["links"]["html"],
         "w": p.get("width"), "h": p.get("height"),
     })
