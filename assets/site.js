@@ -1,3 +1,15 @@
+/* ---- Visitor stats --------------------------------------------------
+   Paste your GoatCounter code between the quotes (e.g. "alihamza") to turn
+   on visitor counts. Leave it empty to turn them off. */
+const GOATCOUNTER = "";
+if (GOATCOUNTER && !/^(localhost|127\.)/.test(location.hostname)) {
+  const g = document.createElement("script");
+  g.async = true; g.src = "https://gc.zgo.at/count.js";
+  g.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
+  document.head.appendChild(g);
+}
+/* --------------------------------------------------------------------- */
+
 /* shared helpers: escaping + lightbox */
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 

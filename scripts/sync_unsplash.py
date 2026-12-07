@@ -2,8 +2,10 @@
 
 Runs in GitHub Actions (see .github/workflows/unsplash-sync.yml).
 Needs the repo secret UNSPLASH_ACCESS_KEY (an Unsplash developer Access Key).
-Captions are the photo's Unsplash description, word for word; the place is its
-Unsplash location. Edit those on Unsplash and the site follows.
+Caption = the text Unsplash shows for the photo: your own Description if you
+wrote one (Edit image -> Description), otherwise Unsplash's alt text.
+Place = the photo's Unsplash location. Edit either on Unsplash and the site
+follows within the hour (or press "Run workflow" in Actions for right away).
 To leave a photo off the site, list its id in assets/photo-overrides.json.
 """
 import json, os, sys, urllib.request, urllib.parse, datetime
@@ -37,6 +39,10 @@ try:
 except FileNotFoundError:
     over = {}
 
+def caption(p):
+    t = (p.get("description") or "").strip() or (p.get("alt_description") or "").strip()
+    return t[:1].upper() + t[1:]
+
 photos = []
 for p in raw:
     o = over.get(p["id"], {})
@@ -47,7 +53,7 @@ for p in raw:
     photos.append({
         "id": p["id"],
         "img": img,
-        "title": (p.get("description") or "").strip(),
+        "title": caption(p),
         "place": loc.strip(),
         "link": p["links"]["html"],
         "w": p.get("width"), "h": p.get("height"),
