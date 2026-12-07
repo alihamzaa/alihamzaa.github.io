@@ -56,7 +56,7 @@ const SITE = {
       title: "6-DOF Robot Arm",
       org: "Robotics · 6-axis manipulator",
       category: "Robotics",
-      summary: "A desktop 6-axis arm I designed and built, with a 340° rotating base, 3D-printed cycloidal gearboxes at the shoulder and elbow, a planetary roll joint, a bevel-gear differential wrist and a compliant fin-ray gripper. It has 690 mm reach and a 1 kg payload, and the parts cost under $300.",
+      summary: "A desktop 6-axis arm I co-designed and built, with a 340° rotating base, 3D-printed cycloidal gearboxes at the shoulder and elbow, a planetary roll joint, a bevel-gear differential wrist and a compliant fin-ray gripper. It has 690 mm reach and a 1 kg payload, and the parts cost under $300.",
       tools: ["Fusion 360", "3D Printing", "Cycloidal Drives", "Arduino", "TMC2209"],
       metric: ["1 kg", "payload · 6 DOF · 690 mm reach"],
       image: "assets/img/arm-photo-card.jpg",
