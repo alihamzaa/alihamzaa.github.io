@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milk Pasteurization Device — Ali Hamza</title>
+<meta name="description" content="A device that pasteurizes milk, tells the user when it&#x27;s safe to drink, and logs every cycle to a database. The pilot is now in production for four countries.">
+<meta property="og:image" content="../assets/img/milk-3.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.back{display:inline-block;margin-top:36px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none}
+.back:hover{color:var(--accent)}
+.ph{padding:28px 0 36px}
+.ph h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7vw,96px);line-height:.98;margin:12px 0 18px;text-wrap:balance}
+.ph h1 em{color:var(--accent)}
+.ph .lede{font-size:19px;color:var(--ink2);max-width:740px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:34px}
+.specs div{padding:16px 14px 16px 0}
+.specs b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.05}
+.specs span{font-size:13px;color:var(--ink3)}
+.cover{position:relative;border-radius:18px;overflow:hidden;background:var(--paper2);aspect-ratio:16/8;max-height:600px;width:100%}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;transform:scale(1.04)}
+.cover img.contain{object-fit:scale-down;background:#fff}
+.cover.short{aspect-ratio:auto;height:340px}
+.cover img.on{opacity:1;animation:kb 9s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.cover .dots{position:absolute;right:16px;bottom:14px;display:flex;gap:6px;z-index:2}
+.cover .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.cover .dots i.on{background:#fff}
+.cover .tag{position:absolute;left:16px;bottom:12px;color:#fff;font-size:13px;font-weight:600;background:rgba(0,0,0,.55);padding:6px 12px;border-radius:999px;z-index:2}
+section.s{padding:64px 0;border-bottom:1px solid var(--rule);scroll-margin-top:80px}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.2vw,50px);line-height:1.05;margin-bottom:18px}
+.h2 em{color:var(--ink3)}
+.grid2{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+.grid2.flip{grid-template-columns:1.15fr 1fr}.grid2.flip>.t{order:2}
+@media(max-width:880px){.grid2,.grid2.flip{grid-template-columns:1fr}.grid2.flip>.t{order:0}}
+.t p{font-size:17px;margin-bottom:16px;max-width:680px}
+ul.pts{list-style:none;border-top:1px solid var(--rule)}
+ul.pts li{padding:11px 0 11px 22px;border-bottom:1px solid var(--rule);position:relative;font-size:15.5px}
+ul.pts li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.facts{border-top:1px solid var(--rule)}
+.facts div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.facts .k{color:var(--ink3);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.pics{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.pics figure{border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--rule);cursor:zoom-in;margin:0}
+.pics img{width:100%;aspect-ratio:4/3;object-fit:scale-down;padding:10px;display:block;transition:transform .5s}
+.pics img.fill{object-fit:cover;padding:0}
+.pics figure:hover img{transform:scale(1.04)}
+.pics figcaption{font-size:13px;color:var(--ink2);padding:8px 12px;border-top:1px solid var(--rule);background:var(--card)}
+.wide img{aspect-ratio:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;border-top:2px solid var(--ink)}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.tbl td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:st}
+.steps div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px;counter-increment:st}
+.steps b{display:block;font-size:16px;margin-bottom:6px}
+.steps b::before{content:counter(st,decimal-leading-zero) "  ";font-family:var(--serif);color:var(--accent);font-weight:400;font-size:20px}
+.steps p{font-size:14.5px;color:var(--ink2)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.endlinks{padding:56px 0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.endlinks a{display:block;text-decoration:none;border:1px solid var(--rule);background:var(--card);border-radius:14px;padding:22px;transition:.2s}
+.endlinks a:hover{border-color:var(--ink)}
+.endlinks a.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.endlinks .label{display:block;margin-bottom:6px}
+.endlinks a.dark .label{color:inherit;opacity:.7}
+.endlinks b{font-size:18px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<script>window.coverErr=function(i){var on=i.classList.contains("on"),n=i.nextElementSibling;i.remove();if(on&&n&&n.tagName==="IMG")n.classList.add("on");if(window.syncDots)syncDots();};</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Ali Hamza<i>.</i></a>
+    <nav class="tabs"><a class="on" href="../index.html">Engineering</a><a href="../photography.html">Photography</a></nav>
+    <div class="toplinks"><a href="../index.html#work">Projects</a><a href="../index.html#contact">Contact</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <a class="back" href="../index.html#work">← All projects</a>
+  <section class="ph">
+    <div class="label">Product design · Firmware + electronics + CAD</div>
+    <h1>Milk <em>pasteurizer</em></h1>
+    <p class="lede">A device that pasteurizes milk, tells the user when it&#x27;s safe to drink, and logs every cycle to a database. The pilot is now in production for four countries.</p>
+    <div class="specs"><div><b>4</b><span>African nations supplied</span></div><div><b>C/C++</b><span>firmware, written from scratch</span></div><div><b>Custom</b><span>control PCB</span></div><div><b>SolidWorks</b><span>enclosure + mechanism</span></div></div>
+  </section>
+  <div class="cover short" id="cover"><img src="../assets/img/milk-3.jpg" alt="" onerror="coverErr(this)" class="contain on"><img src="../assets/img/milk-1.jpg" alt="" onerror="coverErr(this)" class="contain"><img src="../assets/img/milk-2.jpg" alt="" onerror="coverErr(this)" class="contain"><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div></div>
+  <section class="s">
+    <div class="label">What it does</div>
+    <h2 class="h2">Safe milk, <em>no guesswork</em></h2>
+    <div class="reveal"><div class="grid2"><div class="t"><p>The device heats and stirs milk through a full pasteurization cycle, monitors temperature the whole way, and alerts the user when the cycle is complete. Every run is posted to a database, so the team can analyse real-world use and improve the product.</p></div><div class="t"><ul class="pts"><li>Pasteurizes milk and tells the user when the process is done</li><li>Sends status data from every cycle to a database for analysis</li></ul></div></div></div>
+  </section>
+  <section class="s">
+    <div class="label">How I built it</div>
+    <h2 class="h2">Firmware, board <em>and body</em></h2>
+    <div class="reveal"><div class="steps"><div><b>Firmware</b><p>I wrote the full firmware in C/C++, including the cycle state machine and the data-collection system that reports each run.</p></div><div><b>Electronics</b><p>I designed a custom PCB to drive the heater and mixing motor, measure temperature, and manage the pasteurization cycle.</p></div><div><b>Mechanical</b><p>I modelled the device in SolidWorks, including the vessel, the mixing drive and the electronics housing.</p></div></div></div>
+  </section>
+  <section class="s">
+    <div class="label">Gallery</div>
+    <h2 class="h2">From CAD <em>to the field</em></h2>
+    <div class="reveal"><div class="pics"><figure><img class="" src="../assets/img/milk-1.jpg" alt="SolidWorks model" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>SolidWorks model</figcaption></figure><figure><img class="" src="../assets/img/milk-2.jpg" alt="Electronics and wiring" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Electronics and wiring</figcaption></figure><figure><img class="" src="../assets/img/milk-3.jpg" alt="Pilot device" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Pilot device</figcaption></figure></div></div>
+  </section>
+  <section class="s">
+    <div class="label">Result</div>
+    <h2 class="h2">In production</h2>
+    <div class="reveal"><div class="t"><p>The pilot device is now in production to supply four African nations, bringing a simple, verifiable pasteurization step to places where it’s hard to come by.</p></div></div>
+  </section>
+  <section>
+    <div class="endlinks">
+      <a class="dark" href="watdig.html"><span class="label">Next project</span><b>WATDIG Tunnel Boring Machine →</b></a>
+      <a href="mailto:a2hamza@uwaterloo.ca"><span class="label">a2hamza@uwaterloo.ca</span><b>Email me</b></a>
+      <a href="https://www.linkedin.com/in/ali-hamza04/" target="_blank"><span class="label">Connect</span><b>LinkedIn ↗</b></a>
+      <a href="../index.html#work"><span class="label">Keep browsing</span><b>← All projects</b></a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© <span id="yr"></span> Ali Hamza</span><a href="../index.html">Ali Hamza · Engineering</a></div></footer>
+<script src="../assets/site.js"></script>
+<script>
+{
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const live = () => [...document.querySelectorAll("#cover img")];
+const dotsBox = document.querySelector("#cover .dots");
+const syncDots = () => { if (!dotsBox) return; const L = live(); dotsBox.innerHTML = L.length > 1 ? L.map(i => `<i class="${i.classList.contains("on") ? "on" : ""}"></i>`).join("") : ""; };
+window.syncDots = syncDots;
+if (!reduce) setInterval(() => {
+  const L = live(); if (L.length < 2) return;
+  const k = L.findIndex(i => i.classList.contains("on"));
+  L[k].classList.remove("on"); L[(k + 1) % L.length].classList.add("on"); syncDots();
+}, 4200);
+syncDots();
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold: .15});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+document.querySelectorAll(".pics figure").forEach(f => f.onclick = () => {
+  const all = [...f.closest(".pics").querySelectorAll("figure")];
+  openLightbox(all.map(x => ({src: x.querySelector("img").src, caption: (x.querySelector("figcaption") || x.querySelector("img")).textContent || x.querySelector("img").alt})), "", all.indexOf(f));
+});
+document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>

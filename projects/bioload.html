@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BioLoad: Cyclic Loading Bioreactor — Ali Hamza</title>
+<meta name="description" content="A four-station, closed-loop rig that applies cyclic compression to living bone samples while measuring force and micron-level strain, so a lab can test several samples at once instead of one at a time.">
+<meta property="og:image" content="../assets/img/bioload-proto.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.back{display:inline-block;margin-top:36px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none}
+.back:hover{color:var(--accent)}
+.ph{padding:28px 0 36px}
+.ph h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7vw,96px);line-height:.98;margin:12px 0 18px;text-wrap:balance}
+.ph h1 em{color:var(--accent)}
+.ph .lede{font-size:19px;color:var(--ink2);max-width:740px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:34px}
+.specs div{padding:16px 14px 16px 0}
+.specs b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.05}
+.specs span{font-size:13px;color:var(--ink3)}
+.cover{position:relative;border-radius:18px;overflow:hidden;background:var(--paper2);aspect-ratio:16/8;max-height:600px;width:100%}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;transform:scale(1.04)}
+.cover img.contain{object-fit:scale-down;background:#fff}
+.cover.short{aspect-ratio:auto;height:340px}
+.cover img.on{opacity:1;animation:kb 9s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.cover .dots{position:absolute;right:16px;bottom:14px;display:flex;gap:6px;z-index:2}
+.cover .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.cover .dots i.on{background:#fff}
+.cover .tag{position:absolute;left:16px;bottom:12px;color:#fff;font-size:13px;font-weight:600;background:rgba(0,0,0,.55);padding:6px 12px;border-radius:999px;z-index:2}
+section.s{padding:64px 0;border-bottom:1px solid var(--rule);scroll-margin-top:80px}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.2vw,50px);line-height:1.05;margin-bottom:18px}
+.h2 em{color:var(--ink3)}
+.grid2{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+.grid2.flip{grid-template-columns:1.15fr 1fr}.grid2.flip>.t{order:2}
+@media(max-width:880px){.grid2,.grid2.flip{grid-template-columns:1fr}.grid2.flip>.t{order:0}}
+.t p{font-size:17px;margin-bottom:16px;max-width:680px}
+ul.pts{list-style:none;border-top:1px solid var(--rule)}
+ul.pts li{padding:11px 0 11px 22px;border-bottom:1px solid var(--rule);position:relative;font-size:15.5px}
+ul.pts li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.facts{border-top:1px solid var(--rule)}
+.facts div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.facts .k{color:var(--ink3);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.pics{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.pics figure{border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--rule);cursor:zoom-in;margin:0}
+.pics img{width:100%;aspect-ratio:4/3;object-fit:scale-down;padding:10px;display:block;transition:transform .5s}
+.pics img.fill{object-fit:cover;padding:0}
+.pics figure:hover img{transform:scale(1.04)}
+.pics figcaption{font-size:13px;color:var(--ink2);padding:8px 12px;border-top:1px solid var(--rule);background:var(--card)}
+.wide img{aspect-ratio:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;border-top:2px solid var(--ink)}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.tbl td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:st}
+.steps div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px;counter-increment:st}
+.steps b{display:block;font-size:16px;margin-bottom:6px}
+.steps b::before{content:counter(st,decimal-leading-zero) "  ";font-family:var(--serif);color:var(--accent);font-weight:400;font-size:20px}
+.steps p{font-size:14.5px;color:var(--ink2)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.endlinks{padding:56px 0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.endlinks a{display:block;text-decoration:none;border:1px solid var(--rule);background:var(--card);border-radius:14px;padding:22px;transition:.2s}
+.endlinks a:hover{border-color:var(--ink)}
+.endlinks a.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.endlinks .label{display:block;margin-bottom:6px}
+.endlinks a.dark .label{color:inherit;opacity:.7}
+.endlinks b{font-size:18px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<script>window.coverErr=function(i){var on=i.classList.contains("on"),n=i.nextElementSibling;i.remove();if(on&&n&&n.tagName==="IMG")n.classList.add("on");if(window.syncDots)syncDots();};</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Ali Hamza<i>.</i></a>
+    <nav class="tabs"><a class="on" href="../index.html">Engineering</a><a href="../photography.html">Photography</a></nav>
+    <div class="toplinks"><a href="../index.html#work">Projects</a><a href="../index.html#contact">Contact</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <a class="back" href="../index.html#work">← All projects</a>
+  <section class="ph">
+    <div class="label">ME 481/482 Capstone · University of Waterloo</div>
+    <h1>BioLoad <em>bioreactor</em></h1>
+    <p class="lede">A four-station, closed-loop rig that applies cyclic compression to living bone samples while measuring force and micron-level strain, so a lab can test several samples at once instead of one at a time.</p>
+    <div class="specs"><div><b>4</b><span>parallel stations</span></div><div><b>150–300 N</b><span>cyclic load</span></div><div><b>2–3 Hz</b><span>loading frequency</span></div><div><b>≤ 2 µm</b><span>strain resolution target</span></div><div><b>2.1×</b><span>motor torque margin</span></div></div>
+  </section>
+  <div class="cover" id="cover"><img src="../assets/img/bioload-proto.jpg" alt="" onerror="coverErr(this)" class=" on"><img src="../assets/img/bioload-cad.jpg" alt="" onerror="coverErr(this)" class=""><img src="../assets/img/bioload-evolution.jpg" alt="" onerror="coverErr(this)" class=""><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="tag">v3.5 prototype → final station CAD → design evolution</span></div>
+  <section class="s">
+    <div class="label">The problem</div>
+    <h2 class="h2">One sample at a time <em>isn't enough</em></h2>
+    <div class="reveal"><div class="grid2"><div class="t"><p>The client lab grows bone samples in perfusion bioreactors and studies how they respond to mechanical loading. Each sample was being loaded on its own on an Instron. Living samples only stay viable for about four weeks, so testing them one after another caps how much data a study can collect, and each extra handling step puts the samples at risk.</p><p>The existing sample holders also let off-axis forces creep in, which corrupts fatigue data. The goal was a rig that loads several samples in parallel, purely axially, inside a biosafety cabinet.</p></div><div class="scroll"><table class="tbl"><thead><tr><th>Requirement</th><th>Target</th></tr></thead><tbody><tr><td>Axial load</td><td class='n'>150–300 N cyclic (450 N overload)</td></tr><tr><td>Frequency</td><td class='n'>≥ 2 Hz, 3 Hz stretch</td></tr><tr><td>Samples per run</td><td class='n'>≥ 4</td></tr><tr><td>Force error</td><td class='n'>≤ 5%</td></tr><tr><td>Strain error</td><td class='n'>≤ 2 µm</td></tr><tr><td>Continuous run</td><td class='n'>≥ 2 h/day</td></tr><tr><td>Calibration</td><td class='n'>≤ 60 min</td></tr><tr><td>Budget</td><td class='n'>≤ CAD 4,000</td></tr></tbody></table></div></div></div>
+  </section>
+  <section class="s">
+    <div class="label">My role</div>
+    <h2 class="h2">Mechanical design, <em>v1 to final</em></h2>
+    <div class="reveal"><div class="grid2 flip"><div class="t"><p>I owned the full mechanical design of the loading station across every iteration, from the first concept to the final station, and built the working prototype.</p><ul class="pts"><li>Designed and printed the upright, nut block, yoke, motor mounts, press-fit pulley and a sample-holder mock-up</li><li>Machined the nut block, with tapped holes for the flanged ball nut</li><li>Selected the ball screw, screw supports, linear rail, motor, belt and fastener BOM</li><li>Built the v3.5 single-station prototype: rail, screw supports and belt drive integrated</li></ul></div><div class="pics"><figure><img class="fill" src="../assets/img/bioload-proto.jpg" alt="v3.5 single-station prototype on the bench" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>v3.5 single-station prototype on the bench</figcaption></figure></div></div></div>
+  </section>
+  <section class="s">
+    <div class="label">How it works</div>
+    <h2 class="h2">One station, <em>four times over</em></h2>
+    <div class="reveal"><div class="grid2"><div class="t"><p>Each station is an independent ball-screw press. The screw is fixed at the bottom and floats at the top, so the loaded span is always in tension and can't buckle. A side-mounted BLDC motor drives it through a 1:1 timing belt, and the ball nut rides a pair of rail carriages that take the offset moment, so the screw only ever sees axial load.</p><p>A stainless ball tip presses on the lab's existing sample holder, keeping the load axial even with small misalignments. A load cell sits under the sample to measure the true force, and an LVDT measures strain.</p><div class="facts"><div><span class="k">Drive</span><span>SFU1204 ball screw (12 mm, 4 mm lead), BK10 / BF10 supports</span></div><div><span class="k">Motor</span><span>36 V BLDC, 0.44 N·m, 1:1 XL belt</span></div><div><span class="k">Guidance</span><span>Twin carriages 65 mm apart react the 14 N·m offset moment</span></div><div><span class="k">Load path</span><span>Ball-tip point contact → sample holder → load cell</span></div><div><span class="k">Frame</span><span>4 × 2 in steel tube; rail, supports and base share one datum face</span></div></div></div><div class="pics"><figure><img class="" src="../assets/img/bioload-cad.jpg" alt="Final station CAD: steel-tube upright, belt-driven ball screw, side-mounted BLDC" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Final station CAD: steel-tube upright, belt-driven ball screw, side-mounted BLDC</figcaption></figure></div></div></div>
+  </section>
+  <section class="s">
+    <div class="label">Iterations</div>
+    <h2 class="h2">Four versions to <em>get it right</em></h2>
+    <div class="reveal"><div class="pics wide" style="grid-template-columns:1fr;margin-bottom:22px"><figure><img class="" src="../assets/img/bioload-evolution.jpg" alt="Design evolution: v1 → v2 → v3 → v3.5 prototype" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Design evolution: v1 → v2 → v3 → v3.5 prototype</figcaption></figure></div><div class="steps"><div><b>v1</b><p>Flat-plate upright with the motor on top, coupled straight to the screw. It was tall, top-heavy, passed motor vibration into the sample, and the offset rail added bending.</p></div><div><b>v2</b><p>Switched to a steel-tube upright and moved the motor beside it on a belt. That made it lower and stiffer, with far less vibration.</p></div><div><b>v3</b><p>Added the ball-tip point contact, kept the lab's sample holder unchanged, put the load cell under the sample, and used a pair of carriages.</p></div><div><b>v3.5</b><p>Built a single-station prototype with a printed two-piece upright, a 150 mm rail and a NEMA 17 stepper to validate the mechanism.</p></div></div></div>
+  </section>
+  <section class="s">
+    <div class="label">Analysis</div>
+    <h2 class="h2">Sized by hand, <em>checked twice</em></h2>
+    <div class="reveal"><div class="grid2 flip"><div class="t"><p>Every key part was sized with hand calculations before anything was ordered.</p><div class="facts"><div><span class="k">Screw torque</span><span>0.21 N·m at 300 N, 0.32 N·m at 450 N overload</span></div><div><span class="k">Motor margin</span><span>0.44 N·m rated: 2.1× margin, ~620 N capacity</span></div><div><span class="k">Cyclic RMS</span><span>0.16 N·m, 37% of rated</span></div><div><span class="k">Speed at 3 Hz</span><span>71 rpm, under 2 W per station</span></div><div><span class="k">Buckling</span><span>Safety factor ≈ 13</span></div><div><span class="k">Screw life</span><span>≈ 1.5 × 10⁹ cycles</span></div><div><span class="k">Upright</span><span>Steel: ~1.8 µm deflection; PLA would be ~0.7 mm</span></div></div></div><div class="pics"><figure><img class="" src="../assets/img/bioload-torque.jpg" alt="Required screw torque vs. available motor torque" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Required screw torque vs. available motor torque</figcaption></figure></div></div></div>
+  </section>
+  <section class="s">
+    <div class="label">Sensing &amp; control</div>
+    <h2 class="h2">Closed-loop force, <em>live on a dashboard</em></h2>
+    <div class="reveal"><div class="grid2"><div class="t"><p>A Raspberry Pi runs all four stations. Each motor has its own field-oriented controller on CAN-FD, and force is regulated in closed loop from the load cell to follow a reference waveform, such as a 2 Hz sine between 150 and 300 N.</p><p>Strain comes from an LVDT read through a custom signal-conditioning board with a 24-bit ADC. That gives about 1 µm resolution for roughly a tenth the cost of a laser extensometer. A dashboard on the lab network handles protocol setup, guided calibration, live data and downloads.</p></div><div class="pics"><figure><img class="" src="../assets/img/bioload-dashboard.jpg" alt="Lab dashboard: live torque, load and strain per station" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Lab dashboard: live torque, load and strain per station</figcaption></figure></div></div></div>
+  </section>
+  <section class="s">
+    <div class="label">Results</div>
+    <h2 class="h2">What the prototype <em>proved</em></h2>
+    <div class="reveal"><div class="grid2"><div class="t"><ul class="pts"><li>The drive ran smoothly. Defective screw-support blocks from the supplier led to a receiving-inspection step.</li><li>Flex in the printed upright confirmed the switch to a steel tube for the final design.</li><li>Running a single carriage confirmed the need for the carriage pair.</li><li>The open-loop stepper confirmed the move to a closed-loop BLDC.</li></ul></div><div class="t"><div class="facts"><div><span class="k">Projected cost</span><span>≈ $3,550 for four stations, about 11% under budget</span></div><div><span class="k">Schedule</span><span>On track; analysis overrun recovered by pulling prototyping forward</span></div><div><span class="k">Next</span><span>Release drawings, machine four stations, calibrate LVDT boards, verify against the Instron</span></div></div></div></div></div>
+  </section>
+  <section>
+    <div class="endlinks">
+      <a class="dark" href="milk.html"><span class="label">Next project</span><b>Milk Pasteurization Device →</b></a>
+      <a href="mailto:a2hamza@uwaterloo.ca"><span class="label">a2hamza@uwaterloo.ca</span><b>Email me</b></a>
+      <a href="https://www.linkedin.com/in/ali-hamza04/" target="_blank"><span class="label">Connect</span><b>LinkedIn ↗</b></a>
+      <a href="../index.html#work"><span class="label">Keep browsing</span><b>← All projects</b></a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© <span id="yr"></span> Ali Hamza</span><a href="../index.html">Ali Hamza · Engineering</a></div></footer>
+<script src="../assets/site.js"></script>
+<script>
+{
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const live = () => [...document.querySelectorAll("#cover img")];
+const dotsBox = document.querySelector("#cover .dots");
+const syncDots = () => { if (!dotsBox) return; const L = live(); dotsBox.innerHTML = L.length > 1 ? L.map(i => `<i class="${i.classList.contains("on") ? "on" : ""}"></i>`).join("") : ""; };
+window.syncDots = syncDots;
+if (!reduce) setInterval(() => {
+  const L = live(); if (L.length < 2) return;
+  const k = L.findIndex(i => i.classList.contains("on"));
+  L[k].classList.remove("on"); L[(k + 1) % L.length].classList.add("on"); syncDots();
+}, 4200);
+syncDots();
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold: .15});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+document.querySelectorAll(".pics figure").forEach(f => f.onclick = () => {
+  const all = [...f.closest(".pics").querySelectorAll("figure")];
+  openLightbox(all.map(x => ({src: x.querySelector("img").src, caption: (x.querySelector("figcaption") || x.querySelector("img")).textContent || x.querySelector("img").alt})), "", all.indexOf(f));
+});
+document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>

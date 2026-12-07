@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6-DOF Robot Arm — Ali Hamza</title>
+<meta name="description" content="A desktop 6-axis robot arm with 3D-printed cycloidal gearboxes, a differential wrist and a compliant fin-ray gripper. 690 mm reach, 1 kg payload, under $300.">
+<meta property="og:image" content="../assets/img/arm-photo-feat.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.back{display:inline-block;margin-top:36px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none}
+.back:hover{color:var(--accent)}
+.ph{padding:28px 0 36px}
+.ph h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,8vw,108px);line-height:.95;margin:12px 0 18px}
+.ph h1 em{color:var(--accent)}
+.ph .lede{font-size:19px;color:var(--ink2);max-width:720px}
+.specs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:34px}
+.specs div{padding:16px 14px 16px 0}
+.specs b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.05;white-space:nowrap}
+.specs span{font-size:13px;color:var(--ink3)}
+@media(max-width:760px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* animated cover */
+.cover{position:relative;border-radius:18px;overflow:hidden;background:#111;aspect-ratio:16/8;max-height:620px;width:100%}
+.cover video,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover img{animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+.cover .tag{position:absolute;left:18px;bottom:16px;color:#fff;font-size:13px;font-weight:600;background:rgba(0,0,0,.55);padding:6px 12px;border-radius:999px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.5vw,54px);line-height:1.05;margin-bottom:18px}
+.h2 em{color:var(--ink3)}
+.lead{font-size:17.5px;max-width:740px;margin-bottom:26px}
+section.s{padding:72px 0;border-bottom:1px solid var(--rule);scroll-margin-top:80px}
+
+.anat{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.anat .pic{background:#fff;border-radius:16px;padding:20px;border:1px solid var(--rule);cursor:zoom-in}
+.anat ol{list-style:none;counter-reset:a;border-top:2px solid var(--ink)}
+.anat li{counter-increment:a;border-bottom:1px solid var(--rule)}
+.anat li a{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:13px 0;text-decoration:none}
+.anat li a::before{content:counter(a);width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.anat li a::after{content:"↓";color:var(--ink3)}
+.anat li a:hover b{color:var(--accent)}
+.anat li span{display:block;color:var(--ink2);font-size:14.5px}
+@media(max-width:880px){.anat{grid-template-columns:1fr}}
+
+.evo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.evo figure{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:14px;cursor:zoom-in}
+.evo img{width:100%;aspect-ratio:1;object-fit:contain}
+.evo figcaption{font-weight:700;margin-top:8px}
+.imp{columns:2 320px;column-gap:40px;list-style:none;counter-reset:i}
+.imp li{break-inside:avoid;counter-increment:i;display:grid;grid-template-columns:30px 1fr;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.imp li::before{content:counter(i);font-family:var(--serif);font-size:22px;color:var(--accent);line-height:1}
+@media(max-width:700px){.evo{grid-template-columns:1fr}}
+
+.sub .top{display:flex;align-items:baseline;gap:18px;margin-bottom:24px}
+.sub .num{font-family:var(--serif);font-size:56px;line-height:1;color:var(--accent)}
+.sub .h2{margin:0}
+.body{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+.body.flip{grid-template-columns:1.15fr 1fr}
+.body.flip .txt{order:2}
+.txt p{font-size:17px;margin-bottom:16px}
+.facts{border-top:1px solid var(--rule);margin-top:10px}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.facts .k{color:var(--ink3);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.pics{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pics.one{grid-template-columns:1fr}
+.pics figure{border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--rule);cursor:zoom-in}
+.pics img{width:100%;aspect-ratio:4/3;object-fit:contain;padding:10px;display:block;transition:transform .5s}
+.pics img.cover-fit{object-fit:cover;padding:0}
+.pics figure:hover img{transform:scale(1.04)}
+@media(max-width:880px){.body,.body.flip{grid-template-columns:1fr}.body.flip .txt{order:0}}
+
+.tbl{width:100%;border-collapse:collapse;font-size:15px;border-top:2px solid var(--ink)}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.tbl td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule)}
+.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .ok{color:#2e7d4f;font-weight:700}
+.tbl .miss{color:var(--accent);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:880px){.two{grid-template-columns:1fr}}
+.scroll{overflow-x:auto}
+
+.reach{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-bottom:28px}
+.reach figure{border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--rule);cursor:zoom-in}
+.reach img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:760px){.reach{grid-template-columns:1fr}}
+
+.vgrid{display:grid;gap:12px}
+.vgrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vgrid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vgrid.g4 video{aspect-ratio:16/9}
+.vgrid.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.vgrid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vgrid figure{margin:0}
+.vgrid video,.vgrid img{width:100%;border-radius:10px;background:#111;display:block;object-fit:cover;cursor:pointer}
+.vgrid.g3 video,.vgrid.g3 img,.vgrid.g2 video{aspect-ratio:16/9}
+.vgrid.g5 video{aspect-ratio:9/16}
+.vgrid figcaption{font-size:13.5px;font-weight:600;margin-top:6px;display:flex;justify-content:space-between;gap:8px}
+.vgrid figcaption span{color:var(--ink3);font-weight:500}
+@media(max-width:880px){.vgrid.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.vgrid.g3,.vgrid.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.vgrid.g5,.vgrid.g3,.vgrid.g2{grid-template-columns:1fr 1fr}}
+#rep video{aspect-ratio:16/9}
+.elec{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px;color:var(--ink)}
+.elec svg{width:100%;height:auto;display:block}
+.elec .bx rect{fill:var(--paper);stroke:var(--ink3)}
+.elec .bx.dk>rect{fill:var(--paper2)}
+.note{font-size:13px;color:var(--ink3);margin-top:12px}
+
+.endlinks{padding:64px 0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.endlinks a{display:block;text-decoration:none;border:1px solid var(--rule);background:var(--card);border-radius:14px;padding:22px;transition:.2s}
+.endlinks a:hover{border-color:var(--ink)}
+.endlinks a.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.endlinks .label{display:block;margin-bottom:6px}
+.endlinks a.dark .label{color:inherit;opacity:.7}
+.endlinks b{font-size:18px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Ali Hamza<i>.</i></a>
+    <nav class="tabs"><a class="on" href="../index.html">Engineering</a><a href="../photography.html">Photography</a></nav>
+    <div class="toplinks"><a href="#anatomy">Anatomy</a><a href="#verification">Results</a><a href="#links">Links</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="back" href="../index.html#work">← All work</a>
+
+  <section class="ph">
+    <div class="label">Robotics · 6-axis manipulator</div>
+    <h1>6-DOF <em>Robot Arm</em></h1>
+    <p class="lede">A desktop six-axis arm I designed and built for under $300: custom cycloidal and planetary gearboxes, a bevel-gear differential wrist, and a compliant fin-ray gripper that can pick up anything from an egg to a knife.</p>
+    <div class="specs">
+      <div><b>6</b><span>degrees of freedom</span></div>
+      <div><b>690 mm</b><span>max reach</span></div>
+      <div><b>1 kg</b><span>payload</span></div>
+      <div><b>1.1 mm</b><span>avg. repeatability</span></div>
+      <div><b>$297</b><span>total parts cost</span></div>
+    </div>
+  </section>
+
+  <div class="cover">
+    <img src="../assets/img/arm-photo.jpg" alt="">
+    <video src="../assets/video/range-of-motion.mp4" poster="../assets/img/arm-photo.jpg" autoplay muted loop playsinline></video>
+    <span class="tag">Full range-of-motion sweep</span>
+  </div>
+
+  <!-- ANATOMY -->
+  <section class="s" id="anatomy">
+    <div class="anat reveal">
+      <div class="pic"><img src="../assets/img/arm-v3.jpg" alt="Final robot arm CAD render"></div>
+      <div>
+        <div class="label">Anatomy</div>
+        <h2 class="h2">Six subsystems, <em>one arm</em></h2>
+        <ol>
+          <li><a href="#sub-1"><div><b>Rotating base</b><span>5:1 belt drive, 340° rotation; houses and cools the electronics</span></div></a></li>
+          <li><a href="#sub-2"><div><b>Shoulder &amp; elbow cycloidal drives</b><span>58.5:1 and 52:1 belt + cycloid reductions</span></div></a></li>
+          <li><a href="#sub-3"><div><b>Planetary roll joint</b><span>4:1 planetary; the sixth degree of freedom</span></div></a></li>
+          <li><a href="#sub-4"><div><b>Differential wrist</b><span>bevel gears; coupled pitch + roll</span></div></a></li>
+          <li><a href="#sub-5"><div><b>Compliant gripper</b><span>TPU fin-ray fingers, 70 mm opening</span></div></a></li>
+          <li><a href="#sub-6"><div><b>Electronics &amp; control</b><span>Arduino, CNC shield, split power rails</span></div></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIEF + EVOLUTION -->
+  <section class="s" id="evolution">
+    <div class="label">The brief</div>
+    <h2 class="h2">Pick it up, move it, <em>place it any way</em></h2>
+    <p class="lead">My brief was a powered arm under $300 that could grasp a wide variety of objects, carry them between pick-up and drop-off points, and set them down in several orientations. I took it through three design iterations, from a four-axis concept to the final six-axis arm.</p>
+    <div class="evo reveal">
+      <figure><img src="../assets/img/arm-v1.jpg" alt="Version 1 CAD"><figcaption>V1</figcaption></figure>
+      <figure><img src="../assets/img/arm-v2.jpg" alt="Version 2 CAD"><figcaption>V2</figcaption></figure>
+      <figure><img src="../assets/img/arm-v3.jpg" alt="Version 3 CAD"><figcaption>V3 (final)</figcaption></figure>
+    </div>
+    <ol class="imp reveal">
+      <li>Base rebuilt around an external pulley, with the motor moved underneath for more range of motion</li>
+      <li>Mechanical hard stops added to every bracket so each actuator can be zeroed</li>
+      <li>A sixth degree of freedom added: elbow roll through a planetary gearbox</li>
+      <li>Reduction ratios and torque raised to carry the extra joint and the outer shell</li>
+      <li>Differential shortened to make room for the sixth axis</li>
+      <li>Gripper moved to a parallel-bar linkage for more range and a cleaner look</li>
+      <li>Electronics enclosed in the base, with fans for active cooling</li>
+      <li>A finished outer shell over the structure</li>
+    </ol>
+  </section>
+
+  <!-- SUBSYSTEMS -->
+  <section class="s sub" id="sub-1">
+    <div class="top"><span class="num">01</span><h2 class="h2">Rotating base</h2></div>
+    <div class="body reveal">
+      <div class="txt">
+        <p>A 5:1 belt drive turns the base through 340°, giving the arm a large working envelope. The base also holds all of the electronics: pillars carry the turntable, cooling fans and vents move air across the drivers, and a pass-through keeps wiring clear of the rotating joint.</p>
+        <div class="facts">
+          <div><span class="k">Drive</span><span>Stepper + 5:1 belt · 1.89 N·m expected</span></div>
+          <div><span class="k">Range</span><span>±170°</span></div>
+          <div><span class="k">Inside</span><span>Electronics, cooling fans, wire pass-through</span></div>
+        </div>
+      </div>
+      <div class="pics">
+        <figure><img src="../assets/img/base-open.jpg" alt="Base with cover removed showing fans and pulley"></figure>
+        <figure><img src="../assets/img/base-closed.jpg" alt="Closed base with turntable"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="s sub" id="sub-2">
+    <div class="top"><span class="num">02</span><h2 class="h2">Cycloidal drives</h2></div>
+    <div class="body flip reveal">
+      <div class="txt">
+        <p>The shoulder and elbow carry the most torque, so each uses a belt stage feeding a 3D-printed cycloidal gearbox: high reduction in a short package with very little backlash. Cycloidal discs ride on a three-stage eccentric shaft, and output pins on their own bearings carry the load out through the output plate.</p>
+        <div class="facts">
+          <div><span class="k">Shoulder</span><span>58.5:1 total · 30.3 N·m expected</span></div>
+          <div><span class="k">Elbow</span><span>52:1 total · 8.3 N·m expected</span></div>
+          <div><span class="k">Build</span><span>Printed discs and housing; bearings on shaft, pins and output</span></div>
+        </div>
+      </div>
+      <div class="pics">
+        <figure><img src="../assets/img/cyclo-render.jpg" alt="Cycloidal gearbox render"></figure>
+        <figure><img src="../assets/img/cyclo-section2.jpg" alt="Cycloidal gearbox section"></figure>
+        <figure><img src="../assets/img/cyclo-face.jpg" alt="Cycloidal disc and pins"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="s sub" id="sub-3">
+    <div class="top"><span class="num">03</span><h2 class="h2">Planetary roll joint</h2></div>
+    <div class="body reveal">
+      <div class="txt">
+        <p>The sixth axis. A NEMA 14 drives a 4:1 planetary set (sun, four planets and a fixed ring gear between two carriers) to roll the forearm, so objects can be turned to the right orientation in transit.</p>
+        <div class="facts">
+          <div><span class="k">Ratio</span><span>4:1 · 0.56 N·m expected</span></div>
+          <div><span class="k">Range</span><span>±150°</span></div>
+          <div><span class="k">Motor</span><span>NEMA 14 stepper</span></div>
+        </div>
+      </div>
+      <div class="pics">
+        <figure><img src="../assets/img/planet-gears.jpg" alt="Planetary gear set"></figure>
+        <figure><img src="../assets/img/planet-section.jpg" alt="Planetary gearbox section"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="s sub" id="sub-4">
+    <div class="top"><span class="num">04</span><h2 class="h2">Differential wrist</h2></div>
+    <div class="body flip reveal">
+      <div class="txt">
+        <p>Two servos drive a bevel-gear differential through belts. When they turn together the wrist pitches; when they turn opposite ways it rolls. Both motors share the load, and the wrist stays short enough to leave room for the sixth axis.</p>
+        <div class="facts">
+          <div><span class="k">Motors</span><span>2 × servo, 0.25 N·m each</span></div>
+          <div><span class="k">Range</span><span>Pitch ±90° · roll ±170°</span></div>
+          <div><span class="k">Drive</span><span>Bevel differential + 3/4 belt, tensioned</span></div>
+        </div>
+      </div>
+      <div class="pics">
+        <figure><img src="../assets/img/wrist-open.jpg" alt="Wrist with cover removed"></figure>
+        <figure><img src="../assets/img/wrist-section2.jpg" alt="Wrist differential section"></figure>
+        <figure><img src="../assets/img/wrist-render.jpg" alt="Wrist render"></figure>
+        <figure><img class="cover-fit" src="../assets/img/wrist.jpg" alt="Printed differential wrist"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="s sub" id="sub-5">
+    <div class="top"><span class="num">05</span><h2 class="h2">Compliant gripper</h2></div>
+    <div class="body reveal">
+      <div class="txt">
+        <p>A servo drives two gears into a parallel four-bar linkage, so the jaws stay parallel as they close. TPU fin-ray fingers wrap around whatever they touch, and that passive compliance soaks up small positioning errors.</p>
+        <div class="facts">
+          <div><span class="k">Opening</span><span>70 mm max object size</span></div>
+          <div><span class="k">Grasp time</span><span>0.5 s</span></div>
+          <div><span class="k">Fingers</span><span>TPU fin-ray</span></div>
+        </div>
+      </div>
+      <div class="pics">
+        <figure><img src="../assets/img/gripper-mech.jpg" alt="Gripper gear and linkage mechanism"></figure>
+        <figure><img src="../assets/img/gripper-open.jpg" alt="Gripper fully open"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="s sub" id="sub-6">
+    <div class="top"><span class="num">06</span><h2 class="h2">Electronics &amp; control</h2></div>
+    <div class="body flip reveal">
+      <div class="txt">
+        <p>An Arduino with a CNC shield runs four stepper drivers (NEMA 17, 23, 17 and 14) and three servos, with a laptop sending commands over serial. A 12–28 V supply feeds the steppers, and a buck converter steps it down to 5–6.8 V for the servos.</p>
+        <div class="facts">
+          <div><span class="k">Controller</span><span>Arduino + CNC shield, serial from laptop</span></div>
+          <div><span class="k">Drivers</span><span>TMC2208/2209, 2.8 A peak</span></div>
+          <div><span class="k">Power</span><span>12–28 V steppers · 5–6.8 V servos via buck</span></div>
+        </div>
+      </div>
+      <div class="elec"><svg viewBox="0 0 560 330" role="img" aria-label="Electrical architecture: laptop sends serial commands to an Arduino with CNC shield driving four stepper motors; a 12–28 V supply powers the shield and a buck converter that feeds three servos">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-family="Manrope,sans-serif" font-size="12" fill="currentColor">
+<g class="bx"><rect x="10" y="10" width="140" height="40" rx="8"/><text x="80" y="35" text-anchor="middle" font-weight="700">Laptop</text></g>
+<g class="bx"><rect x="390" y="10" width="160" height="40" rx="8"/><text x="470" y="35" text-anchor="middle" font-weight="700">PSU 12–28 V</text></g>
+<g class="bx dk"><rect x="10" y="90" width="270" height="230" rx="10"/><text x="145" y="113" text-anchor="middle" font-weight="700">Arduino + CNC shield</text></g>
+<g class="bx">
+<rect x="26" y="130" width="100" height="36" rx="6"/><text x="76" y="152" text-anchor="middle">Driver J1</text><rect x="164" y="130" width="100" height="36" rx="6"/><text x="214" y="152" text-anchor="middle">NEMA 17</text>
+<rect x="26" y="176" width="100" height="36" rx="6"/><text x="76" y="198" text-anchor="middle">Driver J2</text><rect x="164" y="176" width="100" height="36" rx="6"/><text x="214" y="198" text-anchor="middle">NEMA 23</text>
+<rect x="26" y="222" width="100" height="36" rx="6"/><text x="76" y="244" text-anchor="middle">Driver J3</text><rect x="164" y="222" width="100" height="36" rx="6"/><text x="214" y="244" text-anchor="middle">NEMA 17</text>
+<rect x="26" y="268" width="100" height="36" rx="6"/><text x="76" y="290" text-anchor="middle">Driver J4</text><rect x="164" y="268" width="100" height="36" rx="6"/><text x="214" y="290" text-anchor="middle">NEMA 14</text>
+</g>
+<g class="bx"><rect x="390" y="90" width="160" height="40" rx="8"/><text x="470" y="115" text-anchor="middle" font-weight="700">Buck converter</text></g>
+<g class="bx"><rect x="390" y="176" width="160" height="36" rx="6"/><text x="470" y="198" text-anchor="middle">J5 servo</text><rect x="390" y="222" width="160" height="36" rx="6"/><text x="470" y="244" text-anchor="middle">J6 servo</text><rect x="390" y="268" width="160" height="36" rx="6"/><text x="470" y="290" text-anchor="middle">Gripper servo</text></g>
+<g stroke="currentColor" fill="none" stroke-width="1.5" marker-end="url(#ar)">
+<path d="M80 50V88"/><path d="M390 30H230V88"/><path d="M470 50V88"/><path d="M470 130V174"/>
+<path d="M126 148H162" stroke-width="1"/><path d="M126 194H162" stroke-width="1"/><path d="M126 240H162" stroke-width="1"/><path d="M126 286H162" stroke-width="1"/>
+<path d="M280 240H388" stroke-dasharray="4 3"/>
+</g>
+<text x="88" y="74">USB serial · 5 V</text><text x="300" y="24">12–28 V</text><text x="478" y="74">12–28 V</text><text x="478" y="158">5–6.8 V</text><text x="292" y="232">PWM signal</text>
+</g></svg></div>
+    </div>
+  </section>
+
+  <!-- REACH -->
+  <section class="s" id="reach">
+    <div class="label">Workspace</div>
+    <h2 class="h2">From 172 mm <em>to 675 mm</em></h2>
+    <p class="lead">Joint limits set by the hard stops give a working shell from 172 mm out to 675 mm, roughly a hemisphere around the base.</p>
+    <div class="reach reveal">
+      <figure><img src="../assets/img/reach-dome.jpg" alt="Reachable workspace hemisphere"></figure>
+      <figure><img src="../assets/img/reach-side.jpg" alt="Side view of reach envelope" style="object-fit:contain;padding:8px"></figure>
+      <figure><img src="../assets/img/reach-top.jpg" alt="Minimum and maximum reach" style="object-fit:contain;padding:8px"></figure>
+    </div>
+    <div class="scroll"><table class="tbl reveal">
+      <thead><tr><th>Joint</th><th>Min</th><th>Max</th></tr></thead>
+      <tbody>
+        <tr><td>Base</td><td class="n">−170°</td><td class="n">170°</td></tr>
+        <tr><td>Shoulder</td><td class="n">−5°</td><td class="n">225°</td></tr>
+        <tr><td>Elbow pitch</td><td class="n">−100°</td><td class="n">100°</td></tr>
+        <tr><td>Elbow roll</td><td class="n">−150°</td><td class="n">150°</td></tr>
+        <tr><td>Wrist pitch</td><td class="n">−90°</td><td class="n">90°</td></tr>
+        <tr><td>Wrist roll</td><td class="n">−170°</td><td class="n">170°</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- SIZING + COST -->
+  <section class="s" id="numbers">
+    <div class="two reveal">
+      <div>
+        <div class="label">Sizing</div>
+        <h2 class="h2">Torque budget</h2>
+        <div class="scroll"><table class="tbl">
+          <thead><tr><th>Joint</th><th>Reduction</th><th>Ideal</th><th>Expected</th></tr></thead>
+          <tbody>
+            <tr><td>Base (belt)</td><td class="n">5:1</td><td class="n">2.1 N·m</td><td class="n">1.89 N·m</td></tr>
+            <tr><td>Shoulder (belt + cycloid)</td><td class="n">58.5:1</td><td class="n">70.2 N·m</td><td class="n">30.3 N·m</td></tr>
+            <tr><td>Elbow pitch (belt + cycloid)</td><td class="n">52:1</td><td class="n">21.8 N·m</td><td class="n">8.26 N·m</td></tr>
+            <tr><td>Elbow roll (planetary)</td><td class="n">4:1</td><td class="n">0.8 N·m</td><td class="n">0.56 N·m</td></tr>
+            <tr><td>Wrist (differential)</td><td class="n">0.75:1</td><td class="n">3.68 N·m</td><td class="n">2.57 N·m</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <div class="label">Bill of materials</div>
+        <h2 class="h2">$296.73 <em>all in</em></h2>
+        <div class="scroll"><table class="tbl">
+          <thead><tr><th>Subsystem</th><th style="text-align:right">Cost</th></tr></thead>
+          <tbody>
+            <tr><td>Electronics</td><td class="n" style="text-align:right">$89.91</td></tr>
+            <tr><td>Rotating base</td><td class="n" style="text-align:right">$69.24</td></tr>
+            <tr><td>Elbow pitch gearbox</td><td class="n" style="text-align:right">$34.06</td></tr>
+            <tr><td>Wrist differential</td><td class="n" style="text-align:right">$32.66</td></tr>
+            <tr><td>Shoulder gearbox</td><td class="n" style="text-align:right">$31.70</td></tr>
+            <tr><td>Gripper</td><td class="n" style="text-align:right">$20.35</td></tr>
+            <tr><td>Shoulder + elbow structures</td><td class="n" style="text-align:right">$12.31</td></tr>
+            <tr><td>Elbow roll gearbox</td><td class="n" style="text-align:right">$6.48</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERIFICATION -->
+  <section class="s" id="verification">
+    <div class="label">Verification</div>
+    <h2 class="h2">Spec vs. <em>result</em></h2>
+    <div class="scroll"><table class="tbl reveal">
+      <thead><tr><th>Characteristic</th><th>Target</th><th>Result</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Max reach</td><td class="n">&gt; 0.40 m</td><td class="n">0.69 m</td><td class="ok">Met</td></tr>
+        <tr><td>Orthogonal approach orientations</td><td class="n">10</td><td class="n">10</td><td class="ok">Met</td></tr>
+        <tr><td>Degrees of freedom</td><td class="n">6</td><td class="n">6</td><td class="ok">Met</td></tr>
+        <tr><td>Max payload</td><td class="n">&gt; 0.5 kg</td><td class="n">1 kg</td><td class="ok">Met</td></tr>
+        <tr><td>Total cost</td><td class="n">&lt; $300</td><td class="n">$296.70</td><td class="ok">Met</td></tr>
+        <tr><td>Grasp time</td><td class="n">&lt; 2 s</td><td class="n">0.5 s</td><td class="ok">Met</td></tr>
+        <tr><td>Max object size</td><td class="n">&gt; 30 mm</td><td class="n">70 mm</td><td class="ok">Met</td></tr>
+        <tr><td>Position repeatability</td><td class="n">± 5 mm</td><td class="n">1.08 mm avg</td><td class="ok">Met</td></tr>
+        <tr><td>Max cycle time</td><td class="n">25 s (revised from 12 s)</td><td class="n">20 s</td><td class="ok">Met</td></tr>
+        <tr><td>Total mass</td><td class="n">12.5 kg (revised from 5 kg)</td><td class="n">11.3 kg</td><td class="ok">Met</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Cycle time and mass targets were revised once the sixth axis and a steel counterweight base plate were added: more reach and payload meant more inertia.</p>
+  </section>
+
+  <!-- DEXTERITY -->
+  <section class="s" id="grasps">
+    <div class="label">Dexterity</div>
+    <h2 class="h2">Ten ways to <em>approach an object</em></h2>
+    <p class="lead">With six axes the gripper can come at an object from 10 distinct orthogonal directions. Hover or tap to play.</p>
+    <div class="vgrid g4 reveal" id="grips"></div>
+  </section>
+
+  <!-- COMPLIANCE -->
+  <section class="s" id="compliance">
+    <div class="label">Compliance</div>
+    <h2 class="h2">Ten objects, <em>easiest to hardest</em></h2>
+    <p class="lead">I tested the fin-ray fingers on a set of objects in increasing order of difficulty: small, round, fragile, thin and awkward.</p>
+    <div class="vgrid g5 reveal" id="objs"></div>
+  </section>
+
+  <!-- PAYLOAD -->
+  <section class="s" id="payload">
+    <div class="label">Payload</div>
+    <h2 class="h2">1 kg <em>at full torque</em></h2>
+    <p class="lead">I weighed the test load, then had the elbow and shoulder each lift it from their worst-case torque position to confirm the drives carry the rated load.</p>
+    <div class="vgrid g2 reveal" id="pay"></div>
+  </section>
+
+  <!-- REPEATABILITY -->
+  <section class="s" id="repeat">
+    <div class="label">Repeatability</div>
+    <h2 class="h2">Back to the same spot, <em>within 1.1 mm</em></h2>
+    <div class="two reveal">
+      <div>
+        <p class="lead">I drove the arm to a dial indicator and away again four times, reading the indicator each time it returned. The average deviation was 1.08 mm, well inside the ±5 mm target.</p>
+        <div class="scroll"><table class="tbl">
+          <thead><tr><th>Cycle</th><th>Reading</th><th>Deviation</th></tr></thead>
+          <tbody>
+            <tr><td>Start</td><td class="n">2.5 mm</td><td class="n">–</td></tr>
+            <tr><td>1</td><td class="n">2.0 mm</td><td class="n">0.5 mm</td></tr>
+            <tr><td>2</td><td class="n">4.5 mm</td><td class="n">2.0 mm</td></tr>
+            <tr><td>3</td><td class="n">3.7 mm</td><td class="n">1.7 mm</td></tr>
+            <tr><td>4</td><td class="n">2.4 mm</td><td class="n">0.1 mm</td></tr>
+            <tr><td><b>Average</b></td><td></td><td class="n"><b>1.08 mm</b></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="vgrid" id="rep" style="grid-template-columns:1fr"></div>
+    </div>
+  </section>
+
+  <section id="links">
+    <div class="endlinks">
+      <a class="dark" href="mailto:a2hamza@uwaterloo.ca"><span class="label">a2hamza@uwaterloo.ca</span><b>Email me</b></a>
+      <a href="https://www.linkedin.com/in/ali-hamza04/" target="_blank"><span class="label">Connect</span><b>LinkedIn ↗</b></a>
+      <a href="../index.html#work"><span class="label">Keep browsing</span><b>← All projects</b></a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Ali Hamza</span><a href="../index.html">Ali Hamza · Engineering</a></div></footer>
+
+<script src="../assets/site.js"></script>
+<script>
+{
+const V = "../assets/video/";
+const GRIPS = [
+  {v: "side-grip.mp4",  t: "Side grip"},
+  {v: "front-grip.mp4", t: "Front grip"},
+  {v: "top-grip.mp4",   t: "Top grip"},
+  {v: "pinch-grip.mp4", t: "Pinch grip"},
+];
+const OBJS = [["Benchy","benchy"],["Glasses","glasses"],["Billiard ball","billiard"],["Egg","egg"],["Pencil","pencil"],["Mouse","mouse"],["Vacuum brush","brush"],["JBL speaker","speaker"],["Tape roll","tape"],["Knife","knife"]];
+const PAY = [{v: "payload-elbow.mp4", t: "Elbow verification"}, {v: "payload-shoulder.mp4", t: "Shoulder verification"}];
+
+const vid = (src, t, extra = "", poster = "") =>
+  `<figure><video src="${V + src}" ${poster ? `poster="${poster}"` : ""} muted loop playsinline preload="metadata" aria-label="${esc(t)}"></video><figcaption>${esc(t)}${extra}</figcaption></figure>`;
+document.getElementById("grips").innerHTML = GRIPS.map(g => vid(g.v, g.t, "", g.p)).join("");
+document.getElementById("objs").innerHTML = OBJS.map(([t, f], i) => vid(`obj-${f}.mp4`, t, `<span>${i + 1}/10</span>`)).join("");
+document.getElementById("pay").innerHTML = PAY.map(p => vid(p.v, p.t)).join("");
+document.getElementById("rep").innerHTML = vid("repeatability.mp4", "Dial-indicator test");
+
+/* hover / tap to play; autoplay grids when they scroll into view on touch screens */
+const touch = matchMedia("(hover: none)").matches;
+document.querySelectorAll(".vgrid video").forEach(v => {
+  v.addEventListener("loadeddata", () => { if (v.currentTime === 0) v.currentTime = 0.5; }, {once: true});
+  if (!touch) { v.onmouseenter = () => v.play().catch(()=>{}); v.onmouseleave = () => v.pause(); }
+  v.onclick = () => v.paused ? v.play().catch(()=>{}) : v.pause();
+});
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); }
+  if (touch && e.target.tagName === "VIDEO") e.isIntersecting ? e.target.play().catch(()=>{}) : e.target.pause();
+}), {threshold: .25});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+if (touch) document.querySelectorAll(".vgrid video").forEach(v => io.observe(v));
+
+/* click a still to enlarge */
+document.querySelectorAll(".pics figure, .anat .pic, .evo figure, .reach figure").forEach(f => {
+  f.onclick = () => { const img = f.querySelector("img"); openLightbox([{src: img.src, caption: img.alt}], ""); };
+});
+document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>

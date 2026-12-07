@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photography — Ali Hamza</title>
+<meta name="description" content="Photography by Ali Hamza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.ph-hero{padding:80px 0 48px;display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.ph-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,10vw,140px);line-height:.9}
+.ph-hero h1 em{color:var(--accent)}
+.ph-hero p{max-width:380px;color:var(--ink2);font-size:17px}
+.ph-hero .n{display:block;margin-top:10px}
+.ulink{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+.ulink:hover{text-decoration:underline}
+.gallery{columns:3 320px;column-gap:18px;padding-bottom:40px}
+.shot{break-inside:avoid;margin-bottom:18px;cursor:zoom-in;position:relative;border-radius:6px;overflow:hidden;background:var(--paper2)}
+.shot img{width:100%;height:auto;transition:transform .6s,filter .3s}
+.shot:hover img{transform:scale(1.025)}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:14px;opacity:0;transition:.3s;display:flex;justify-content:space-between;gap:10px}
+.shot:hover figcaption{opacity:1}
+.shot figcaption b{font-family:var(--serif);font-weight:400;font-size:19px}
+.empty{border:1.5px dashed var(--rule);border-radius:14px;padding:64px 28px;text-align:center;color:var(--ink3);margin-bottom:40px}
+.empty b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;color:var(--ink);margin-bottom:8px}
+.ghost{columns:3 320px;column-gap:18px;opacity:.55}
+.ghost div{break-inside:avoid;margin-bottom:18px;border-radius:6px;background:var(--paper2)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">Ali Hamza<i>.</i></a>
+    <nav class="tabs"><a href="index.html">Engineering</a><a class="on" href="photography.html">Photography</a></nav>
+    <div class="toplinks"><a href="index.html#contact">Contact</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="ph-hero">
+    <h1>Through the<br><em>lens</em></h1>
+    <p><span id="intro"></span><span class="label n" id="count"></span><a class="ulink" id="unsplash" target="_blank" rel="noopener">More on Unsplash ↗</a></p>
+  </div>
+  <div id="gallery"></div>
+</main>
+
+<footer><div class="wrap"><span id="copy"></span><span><a href="index.html">← Engineering</a></span></div></footer>
+
+<script src="assets/photos.js"></script>
+<script src="assets/site.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+$("intro").textContent = PHOTO_INTRO;
+const U = "https://images.unsplash.com/";
+const srcOf  = p => p.src || `${U}${p.img}?auto=format&fit=max&q=80&w=900`;
+const fullOf = p => p.src || `${U}${p.img}?auto=format&fit=max&q=85&w=2400`;
+if (typeof UNSPLASH_PROFILE !== "undefined") document.getElementById("unsplash").href = UNSPLASH_PROFILE;
+$("copy").textContent = `© ${new Date().getFullYear()} Ali Hamza · All photos are my own`;
+const caption = p => [p.title, [p.place, p.year].filter(Boolean).join(", ")].filter(Boolean).join(" — ");
+
+if (!PHOTOS.length) {
+  $("count").textContent = "";
+  $("gallery").innerHTML = `<div class="empty"><b>Photos coming soon</b>Add images to <code>assets/photos/</code> and list them in <code>assets/photos.js</code>.</div>
+    <div class="ghost">${[320,220,280,360,240,300,260,340,210].map(h => `<div style="height:${h}px"></div>`).join("")}</div>`;
+} else {
+  $("count").textContent = `${PHOTOS.length} photographs`;
+  $("gallery").innerHTML = `<div class="gallery">${PHOTOS.map((p, i) => `
+    <figure class="shot" data-i="${i}">
+      <img src="${esc(srcOf(p))}" alt="${esc(p.title || "Photograph")}" loading="lazy">
+      ${p.title || p.place ? `<figcaption><b>${esc(p.title)}</b><span>${esc([p.place, p.year].filter(Boolean).join(", "))}</span></figcaption>` : ""}
+    </figure>`).join("")}</div>`;
+  $("gallery").onclick = e => {
+    const f = e.target.closest(".shot"); if (!f) return;
+    openLightbox(PHOTOS.map(p => ({src: fullOf(p), caption: caption(p)})), "", +f.dataset.i);
+  };
+}
+</script>
+</body>
+</html>
