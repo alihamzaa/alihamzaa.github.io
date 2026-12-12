@@ -272,6 +272,132 @@
    "h": 6240
   },
   {
+   "id": "2KCxYEGZIA8",
+   "img": "photo-1796743646534-db56087f2624",
+   "title": "Half Moon Bay, California",
+   "place": "",
+   "link": "https://unsplash.com/photos/family-in-silhouette-on-grassy-cliff-2KCxYEGZIA8",
+   "w": 3512,
+   "h": 6240
+  },
+  {
+   "id": "dpB_epWkaGM",
+   "img": "photo-1796743646165-f3fb0fbe675b",
+   "title": "A white cattle egret perched on dense green foliage above a sandy beach",
+   "place": "",
+   "link": "https://unsplash.com/photos/white-cattle-egret-on-green-foliage-dpB_epWkaGM",
+   "w": 3512,
+   "h": 6240
+  },
+  {
+   "id": "YWRgyOMudq8",
+   "img": "photo-1796743646551-46a3413a356a",
+   "title": "Yerupaj\u00e1, Peru",
+   "place": "",
+   "link": "https://unsplash.com/photos/tents-at-campsite-below-snowy-mountains-YWRgyOMudq8",
+   "w": 3512,
+   "h": 6240
+  },
+  {
+   "id": "V6NFAxOuIFI",
+   "img": "photo-1796743646499-7df22774f6f1",
+   "title": "World Cup Celebration, New York",
+   "place": "",
+   "link": "https://unsplash.com/photos/crowd-with-moroccan-flag-and-camera-V6NFAxOuIFI",
+   "w": 3512,
+   "h": 6240
+  },
+  {
+   "id": "v7bSTJ1Ex20",
+   "img": "photo-1796743646512-4baee5796add",
+   "title": "Laguna Carhuacocha, Peru",
+   "place": "",
+   "link": "https://unsplash.com/photos/person-walking-on-grassy-mountain-slope-v7bSTJ1Ex20",
+   "w": 3512,
+   "h": 6240
+  },
+  {
+   "id": "rGR5ElCk_-I",
+   "img": "photo-1796743646521-6ac9436ce6ef",
+   "title": "Peru",
+   "place": "",
+   "link": "https://unsplash.com/photos/snow-capped-mountain-peaks-above-rocky-valley-rGR5ElCk_-I",
+   "w": 3512,
+   "h": 6240
+  },
+  {
+   "id": "SsAluZU2h4Q",
+   "img": "photo-1796743646138-e1573f94f34c",
+   "title": "Elk in Redwoods National Park, California",
+   "place": "",
+   "link": "https://unsplash.com/photos/bull-elk-resting-in-tall-grass-SsAluZU2h4Q",
+   "w": 1755,
+   "h": 3118
+  },
+  {
+   "id": "SjvenA4pSAU",
+   "img": "photo-1796743646559-e4765df228e1",
+   "title": "Waimea Canyon, Kauaii",
+   "place": "",
+   "link": "https://unsplash.com/photos/waimea-canyon-walls-in-kauai-SjvenA4pSAU",
+   "w": 3512,
+   "h": 6240
+  },
+  {
+   "id": "SX9L5CvtXsk",
+   "img": "photo-1796273000741-fa8553780be9",
+   "title": "Masjid Quba, Madina",
+   "place": "",
+   "link": "https://unsplash.com/photos/quba-mosque-in-medina-with-pedestrian-SX9L5CvtXsk",
+   "w": 3330,
+   "h": 4440
+  },
+  {
+   "id": "5VchF-Y-XDc",
+   "img": "photo-1796273000798-9142a0de1d75",
+   "title": "Mitucocha valley, Cordillera Huayhuash, Peru",
+   "place": "",
+   "link": "https://unsplash.com/photos/5VchF-Y-XDc",
+   "w": 5712,
+   "h": 3213
+  },
+  {
+   "id": "lVp7l2DuKM8",
+   "img": "photo-1796271631292-2df73026636c",
+   "title": "Kalalau Overlook, Kauai",
+   "place": "",
+   "link": "https://unsplash.com/photos/adult-looking-at-coastal-cliffs-lVp7l2DuKM8",
+   "w": 3512,
+   "h": 6240
+  },
+  {
+   "id": "lFRQ92uNVYc",
+   "img": "photo-1796271631207-3426447e6bc8",
+   "title": "Big Pine, California",
+   "place": "",
+   "link": "https://unsplash.com/photos/aspen-leaves-before-mountain-and-pines-lFRQ92uNVYc",
+   "w": 3512,
+   "h": 6240
+  },
+  {
+   "id": "t7Zm25aV6L0",
+   "img": "photo-1796271631219-e0a2cbd98194",
+   "title": "Education City Mosque, Qatar",
+   "place": "",
+   "link": "https://unsplash.com/photos/curved-building-facade-with-arabic-calligraphy-t7Zm25aV6L0",
+   "w": 3213,
+   "h": 5712
+  },
+  {
+   "id": "_TfykJ0t3S0",
+   "img": "photo-1796271631290-9060afa0ce68",
+   "title": "Lassen Volcanic Park, California",
+   "place": "",
+   "link": "https://unsplash.com/photos/people-walking-on-geothermal-boardwalk-_TfykJ0t3S0",
+   "w": 4160,
+   "h": 6240
+  },
+  {
    "id": "LXoDQBeAnhg",
    "img": "photo-1796271631284-c9aa311c1279",
    "title": "Yosemite National Park, California",
@@ -497,5 +623,5 @@
    "h": 6240
   }
  ],
- "updated": "2026-12-10T18:38Z"
+ "updated": "2026-12-12T19:51Z"
 }
