@@ -272,24 +272,6 @@
    "h": 4868
   },
   {
-   "id": "723Xhe5Dkvs",
-   "img": "photo-1796743646506-463f5d4e3210",
-   "title": "Boston Library",
-   "place": "",
-   "link": "https://unsplash.com/photos/two-adults-on-wooden-bench-723Xhe5Dkvs",
-   "w": 3512,
-   "h": 6240
-  },
-  {
-   "id": "6_XZmdQSN2k",
-   "img": "photo-1796743646162-68fa50584c84",
-   "title": "Elk, California",
-   "place": "",
-   "link": "https://unsplash.com/photos/elk-standing-before-purple-barn-6_XZmdQSN2k",
-   "w": 2740,
-   "h": 4868
-  },
-  {
    "id": "KtNTz5NRqh4",
    "img": "photo-1796743646434-cde95e953312",
    "title": "Surf in Santa Cruz",
@@ -704,5 +686,5 @@
    "h": 6240
   }
  ],
- "updated": "2026-12-19T18:36Z"
+ "updated": "2026-12-19T22:19Z"
 }
